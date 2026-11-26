@@ -129,12 +129,12 @@ TextureImporter:
       name: dbk6s0q-ae674f69-f9dd-4a2f-9673-a6049fabe448_0
       rect:
         serializedVersion: 2
-        x: 23
-        y: 58
-        width: 257
-        height: 184
+        x: 0
+        y: 5
+        width: 126
+        height: 116
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -151,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: eba190b6456884640acdabdb12f8d286
     internalID: 0
     vertices: []
     indices: 

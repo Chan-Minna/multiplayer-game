@@ -4,8 +4,18 @@ using TMPro;
 
 public class InventoryManager : MonoBehaviour
 {
+    public UseItem useItem;
+    public InventorySlots[] itemSlots;
     public int gold;
     public TMP_Text goldText;
+
+    private void Start()
+    {
+        foreach (var slot in itemSlots)
+        {
+            slot.UpdateUI();
+        }
+    }
 
     private void OnEnable()
     {
@@ -26,8 +36,34 @@ public class InventoryManager : MonoBehaviour
             return;
         }
         else
+        {   foreach (var slot in itemSlots)
+
+            {
+                if(slot.itemSO == null)
+                {
+                    slot.itemSO = itemSO;
+                    slot.quantity = quantity;
+                    slot.UpdateUI();
+                    return;
+                }
+                
+               
+            }
+        }
+    }
+
+    public void UseItem(InventorySlots slot)
+    {
+        if (slot.itemSO != null && slot.quantity >= 0)
         {
-            UpdateUI();
+            useItem.ApplyItemEffects(slot.itemSO);
+
+            slot.quantity--;
+            if (slot.quantity <= 0)
+            {
+                slot.itemSO = null;
+            }
+            slot.UpdateUI();
         }
     }
 }

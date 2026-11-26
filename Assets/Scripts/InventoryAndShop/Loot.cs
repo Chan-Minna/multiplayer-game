@@ -14,7 +14,6 @@ public class Loot : MonoBehaviour
     {
         if (itemSO == null)
             return;
-
         sr.sprite = itemSO.icon;
         this.name = itemSO.name;
     }
