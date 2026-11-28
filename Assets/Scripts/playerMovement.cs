@@ -1,11 +1,11 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Windows;
 
 public class PlayerMovement : MonoBehaviour
 {
     private Rigidbody2D rb;
     private float moveSpeed = 10;
+    private int health = 3;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -23,5 +23,17 @@ public class PlayerMovement : MonoBehaviour
     {
         rb.linearVelocity = input.Get<Vector2>() * moveSpeed;
 
+    }
+
+    public void OnHit()
+    {
+        if (health <= 1)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+
+        health--;
+        Debug.Log(gameObject.name + "player hit, " + health + "hearts remaining");
     }
 }
