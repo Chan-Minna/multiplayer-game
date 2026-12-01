@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f25d8fe9f5f99454b8cad3a6b85106ae, type: 3}
+  m_Name: Gun
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  itemName: Gun
+  itemDescription: Its a gun with a description about it right?!
+  icon: {fileID: 3172430680836901560, guid: 317d9df786127d542a45f34e92626134, type: 3}
+  isGold: 0
+  currentHealth: 0
+  maxHealth: 0
+  speed: 0
+  damage: 0
+  duration: 0
