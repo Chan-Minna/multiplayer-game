@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.EventSystems;
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 public class InventorySlots : MonoBehaviour, IPointerClickHandler
 {
     public ItemSO itemSO;
@@ -23,8 +24,12 @@ public class InventorySlots : MonoBehaviour, IPointerClickHandler
     {
         if(quantity > 0)
         {
+            //need to add keybinds instead
             if(eventData.button == PointerEventData.InputButton.Left )
             {
+                if (itemSO.currentHealth > 0 && P1StatsManager.Instance.currentHealth >= P1StatsManager.Instance.maxHealth)
+                    return;
+
                 inventoryManager.UseItem(this);
             }
         }

@@ -3,11 +3,25 @@ using TMPro;
 
 public class P1StatsUI : MonoBehaviour
 {
+    
     public GameObject[] statsSlots;
-
+    public CanvasGroup p1StatsCanvas;
+    public bool buyMenuActive;
     private void Start()
     {
        UpdateAllStats();
+    }
+
+    private void Update()
+    {
+        if (buyMenuActive == true)
+        {
+            UpdateAllStats();
+            p1StatsCanvas.alpha = 1f;
+            p1StatsCanvas.blocksRaycasts = false;
+        }
+        //if (Input.GetButtonDown("ToggleStats"))
+        //    p1StatsCanvas.alpha = 0;
     }
 
     public void UpdateDamage()

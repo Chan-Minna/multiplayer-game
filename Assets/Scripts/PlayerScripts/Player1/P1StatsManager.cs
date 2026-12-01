@@ -1,7 +1,8 @@
 using UnityEngine;
-
+using TMPro;
 public class P1StatsManager : MonoBehaviour
 {
+    public P1StatsUI statsUI;
     public static P1StatsManager Instance;
 
     [Header("Combat Stats")]
@@ -27,5 +28,29 @@ public class P1StatsManager : MonoBehaviour
             Instance = this;
         else
             Destroy(gameObject);
+    }
+
+    //FOR LATER HEALTH SYSTEM
+
+    //public void UpdateMaxHealth(int amount)
+    //{
+    //    maxHealth += amount;
+    //    healthText.text = "HP: " + currentHealth + "/ " + maxHealth;
+    //}
+
+    //public void UpdateHealth(int amount)
+    //{
+    //    currentHealth += amount
+    //    if (currentHealth >= maxHealth)
+    //      {
+    //          currentHealth = maxHealth;
+    //      }
+    //    healthText.text = $"HP: {currentHealth} / {maxHealth}";
+    //}
+
+    public void UpdateSpeed(int amount)
+    {
+        speed += amount;
+        statsUI.UpdateAllStats();
     }
 }
