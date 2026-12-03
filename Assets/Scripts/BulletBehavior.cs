@@ -17,7 +17,7 @@ public class BulletBehavior : MonoBehaviour
             return;
         }
 
-        PlayerMovement playerHit = other.GetComponent<PlayerMovement>();
+        P1StatsManager playerHit = other.GetComponent<P1StatsManager>();
 
         if(playerHit != null)
         {
