@@ -53,4 +53,16 @@ public class P1StatsManager : MonoBehaviour
         speed += amount;
         statsUI.UpdateAllStats();
     }
+
+    public void OnHit()
+    {
+        if (currentHealth <= 1)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+
+        currentHealth--;
+        Debug.Log(gameObject.name + "player hit, " + currentHealth + "hearts remaining");
+    }
 }

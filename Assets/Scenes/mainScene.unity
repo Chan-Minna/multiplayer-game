@@ -270,7 +270,8 @@ GameObject:
   - component: {fileID: 984316592}
   - component: {fileID: 984316591}
   - component: {fileID: 984316588}
-  - component: {fileID: 984316593}
+  - component: {fileID: 984316597}
+  - component: {fileID: 984316596}
   m_Layer: 2
   m_Name: PlayerOne
   m_TagString: Player
@@ -422,20 +423,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &984316593
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 984316587}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e5bc668dca12104397f3121683ffd99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::playerShooting
-  bulletPrefab: {fileID: 9043270603791659985, guid: 39c289d8b1b0a8c4a8e360ed8570865c, type: 3}
-  bulletSpeed: 20
 --- !u!61 &984316595
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -482,6 +469,43 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &984316596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 984316587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd8f2125ab510a547a344d6fa16656f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::P1StatsManager
+  statsUI: {fileID: 0}
+  damage: 0
+  ammoCount: 0
+  weaponRange: 0
+  knockbackForce: 0
+  knockbackTime: 0
+  stunTime: 0
+  reloadTime: 0
+  speed: 0
+  maxHealth: 0
+  currentHealth: 3
+--- !u!114 &984316597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 984316587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e5bc668dca12104397f3121683ffd99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerShooting
+  bulletPrefab: {fileID: 9043270603791659985, guid: 39c289d8b1b0a8c4a8e360ed8570865c, type: 3}
+  bulletSpeed: 20
 --- !u!1 &1336236744
 GameObject:
   m_ObjectHideFlags: 0
@@ -497,6 +521,7 @@ GameObject:
   - component: {fileID: 1336236746}
   - component: {fileID: 1336236745}
   - component: {fileID: 1336236751}
+  - component: {fileID: 1336236752}
   m_Layer: 2
   m_Name: PlayerTwo
   m_TagString: Player
@@ -678,7 +703,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -706,8 +731,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e5bc668dca12104397f3121683ffd99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShooting
-  bulletPrefab: {fileID: 9043270603791659985, guid: 39c289d8b1b0a8c4a8e360ed8570865c, type: 3}
+  bulletPrefab: {fileID: 0}
   bulletSpeed: 20
+--- !u!114 &1336236752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1336236744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd8f2125ab510a547a344d6fa16656f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::P1StatsManager
+  statsUI: {fileID: 0}
+  damage: 0
+  ammoCount: 0
+  weaponRange: 0
+  knockbackForce: 0
+  knockbackTime: 0
+  stunTime: 0
+  reloadTime: 0
+  speed: 0
+  maxHealth: 0
+  currentHealth: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
