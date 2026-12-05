@@ -253,7 +253,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "TFGH",
+                    "name": "IJKL",
                     "id": "26739cab-9bd3-4f0c-9a5f-2623f4401cfb",
                     "path": "2DVector",
                     "interactions": "",
@@ -266,7 +266,7 @@
                 {
                     "name": "up",
                     "id": "7d1d7f16-7e9d-4ba0-801a-762f7e2e33df",
-                    "path": "<Keyboard>/t",
+                    "path": "<Keyboard>/i",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -277,7 +277,7 @@
                 {
                     "name": "down",
                     "id": "1fb96b25-8cc6-42c8-89bc-cfeedc3cd8c0",
-                    "path": "<Keyboard>/g",
+                    "path": "<Keyboard>/k",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -288,7 +288,7 @@
                 {
                     "name": "left",
                     "id": "83b291c3-b1b4-4896-85b3-6a94341b1635",
-                    "path": "<Keyboard>/f",
+                    "path": "<Keyboard>/j",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -299,7 +299,7 @@
                 {
                     "name": "right",
                     "id": "276147dc-ecaf-4c7d-ae67-9c2e9da85acf",
-                    "path": "<Keyboard>/h",
+                    "path": "<Keyboard>/l",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
