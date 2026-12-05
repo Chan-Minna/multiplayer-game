@@ -21,9 +21,20 @@ public class BulletBehavior : MonoBehaviour
 
         if(playerHit != null)
         {
-            playerHit.OnHit();
+            // Base damage is 1, plus the shooter's damage stat
+            int hitDamage = 1;
+            if (bulletOwner != null)
+            {
+                P1StatsManager ownerStats = bulletOwner.GetComponent<P1StatsManager>();
+                if (ownerStats != null)
+                    hitDamage += ownerStats.damage;
+            }
+
+            playerHit.OnHit(hitDamage);
             Destroy(gameObject);
         }
 
     }
 }
+
+// updated for rounds

@@ -24,10 +24,10 @@ public class P1StatsManager : MonoBehaviour
     
     private void Awake()
     {
+        // Both players use this script, so we must not destroy the second one.
+        // Instance is only used by the inventory and stat menu (player 1).
         if (Instance == null)
             Instance = this;
-        else
-            Destroy(gameObject);
     }
 
     //FOR LATER HEALTH SYSTEM
@@ -51,18 +51,23 @@ public class P1StatsManager : MonoBehaviour
     public void UpdateSpeed(int amount)
     {
         speed += amount;
-        statsUI.UpdateAllStats();
+        if (statsUI != null)
+            statsUI.UpdateAllStats();
     }
 
-    public void OnHit()
+    public void OnHit(int hitDamage = 1)
     {
-        if (currentHealth <= 1)
+        currentHealth -= hitDamage;
+
+        if (currentHealth <= 0)
         {
+            currentHealth = 0;
             gameObject.SetActive(false);
             return;
         }
 
-        currentHealth--;
         Debug.Log(gameObject.name + "player hit, " + currentHealth + "hearts remaining");
     }
 }
+
+// updated for rounds
