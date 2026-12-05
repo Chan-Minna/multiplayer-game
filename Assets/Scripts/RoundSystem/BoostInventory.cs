@@ -32,6 +32,16 @@ public class BoostInventory : MonoBehaviour
         stats = GetComponent<P1StatsManager>();
     }
 
+    public int Count
+    {
+        get { return boosts.Count; }
+    }
+
+    public bool IsFull
+    {
+        get { return boosts.Count >= maxBoosts; }
+    }
+
     // Returns false if the inventory is full (so a pickup stays on the ground)
     public bool AddBoost(ItemSO boost)
     {

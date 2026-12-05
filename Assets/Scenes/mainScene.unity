@@ -256,6 +256,83 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!1 &898060320
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 898060323}
+  - component: {fileID: 898060322}
+  - component: {fileID: 898060321}
+  m_Layer: 0
+  m_Name: Rounds
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &898060321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 898060320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abb9ca956c30f9c448a65688b5152301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeMenu
+  player1Stats: {fileID: 984316598}
+  player2Stats: {fileID: 1132139768}
+  player1Shooting: {fileID: 984316597}
+  player2Shooting: {fileID: 1132139766}
+  damageFirstRound: 1
+  damagePerRound: 2
+  speedPercentPerRound: 10
+  healthPerRound: 1
+  baseHealth: 3
+  IsFinished: 0
+  resultsTime: 2
+--- !u!114 &898060322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 898060320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3088ab9eb8a01084a9cd8fc89537388f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoundManager
+  player1: {fileID: 984316598}
+  player2: {fileID: 1132139768}
+  player1Shooting: {fileID: 984316597}
+  player2Shooting: {fileID: 1132139766}
+  upgradeMenu: {fileID: 898060321}
+  boostSpawner: {fileID: 0}
+  roundsToWin: 3
+  baseHealth: 3
+  roundEndDelay: 2
+--- !u!4 &898060323
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 898060320}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.00557, y: 0.75524, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &984316587
 GameObject:
   m_ObjectHideFlags: 0
@@ -271,6 +348,7 @@ GameObject:
   - component: {fileID: 984316591}
   - component: {fileID: 984316588}
   - component: {fileID: 984316597}
+  - component: {fileID: 984316598}
   m_Layer: 2
   m_Name: PlayerOne
   m_TagString: Player
@@ -482,6 +560,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShooting
   bulletPrefab: {fileID: 9043270603791659985, guid: 39c289d8b1b0a8c4a8e360ed8570865c, type: 3}
   bulletSpeed: 20
+--- !u!114 &984316598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 984316587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd8f2125ab510a547a344d6fa16656f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::P1StatsManager
+  statsUI: {fileID: 0}
+  damage: 0
+  ammoCount: 0
+  weaponRange: 0
+  knockbackForce: 0
+  knockbackTime: 0
+  stunTime: 0
+  reloadTime: 0
+  speed: 0
+  maxHealth: 0
+  currentHealth: 3
 --- !u!1 &1132139759
 GameObject:
   m_ObjectHideFlags: 0
@@ -497,6 +598,7 @@ GameObject:
   - component: {fileID: 1132139765}
   - component: {fileID: 1132139766}
   - component: {fileID: 1132139767}
+  - component: {fileID: 1132139768}
   m_Layer: 0
   m_Name: playerOneSprite_0
   m_TagString: Untagged
@@ -538,7 +640,7 @@ PolygonCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1132139759}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -981,6 +1083,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edb182428a2faa944b64c4cc3d4bd8f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerTwoMovement
+--- !u!114 &1132139768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1132139759}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd8f2125ab510a547a344d6fa16656f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::P1StatsManager
+  statsUI: {fileID: 0}
+  damage: 0
+  ammoCount: 0
+  weaponRange: 0
+  knockbackForce: 0
+  knockbackTime: 0
+  stunTime: 0
+  reloadTime: 0
+  speed: 0
+  maxHealth: 0
+  currentHealth: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -988,3 +1113,4 @@ SceneRoots:
   - {fileID: 547154883}
   - {fileID: 984316590}
   - {fileID: 1132139764}
+  - {fileID: 898060323}

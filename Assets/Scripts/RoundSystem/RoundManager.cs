@@ -55,11 +55,16 @@ public class RoundManager : MonoBehaviour
         upgradeMenu.baseHealth = baseHealth;
 
         // Temporary boosts: Q for player 1, U for player 2 (added automatically)
-        AddBoostInventory(player1, Key.Q, true);
-        AddBoostInventory(player2, Key.U, false);
+        BoostInventory p1Boosts = AddBoostInventory(player1, Key.Q, true);
+        BoostInventory p2Boosts = AddBoostInventory(player2, Key.U, false);
 
         if (boostSpawner == null)
             boostSpawner = gameObject.AddComponent<BoostSpawner>();
+
+        // The upgrade menu offers the same items that spawn on the ground
+        upgradeMenu.player1Boosts = p1Boosts;
+        upgradeMenu.player2Boosts = p2Boosts;
+        upgradeMenu.itemChoices = boostSpawner.boosts;
 
         StartRound();
     }
@@ -114,7 +119,7 @@ public class RoundManager : MonoBehaviour
         boostSpawner.StartSpawning();
     }
 
-    private void AddBoostInventory(P1StatsManager player, Key key, bool onLeft)
+    private BoostInventory AddBoostInventory(P1StatsManager player, Key key, bool onLeft)
     {
         BoostInventory inventory = player.GetComponent<BoostInventory>();
         if (inventory == null)
@@ -122,6 +127,7 @@ public class RoundManager : MonoBehaviour
 
         inventory.useKey = key;
         inventory.showOnLeft = onLeft;
+        return inventory;
     }
 
     private void ResetPlayer(P1StatsManager player, Vector3 startPos)
