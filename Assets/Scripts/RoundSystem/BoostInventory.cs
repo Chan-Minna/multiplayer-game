@@ -2,21 +2,20 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Holds up to 3 temporary boosts for one player and shows them on screen.
+// Holds up to 3 temporary boosts for one player and shows them on that player's boost canvas.
 // Press the use key (Q for player 1, U for player 2) to use the first boost.
 // A boost uses an ItemSO: its damage and speed give a temporary bonus for "duration" seconds.
 public class BoostInventory : MonoBehaviour
 {
     public Key useKey = Key.Q;
     public int maxBoosts = 3;
-    public bool showOnLeft = true;
+
+    // The canvas texts to write into. RoundManager fills this in.
+    [HideInInspector] public BoostPanelUI panel;
 
     private List<ItemSO> boosts = new List<ItemSO>();
     private List<ActiveBoost> activeBoosts = new List<ActiveBoost>();
     private P1StatsManager stats;
-
-    private GUIStyle slotStyle;
-    private GUIStyle headerStyle;
 
     // A boost that is running right now
     private class ActiveBoost
@@ -67,6 +66,8 @@ public class BoostInventory : MonoBehaviour
                 activeBoosts.RemoveAt(i);
             }
         }
+
+        UpdatePanel();
     }
 
     private void UseFirstBoost()
@@ -115,28 +116,27 @@ public class BoostInventory : MonoBehaviour
     }
 
     // Timers only run while the player is active, so remove bonuses if the player turns off
+    // The boost canvas is hidden while the player is switched off (knocked out or in the upgrade menu)
     private void OnDisable()
     {
         ClearActiveBoosts();
+
+        if (panel != null)
+            panel.gameObject.SetActive(false);
     }
 
-    private void OnGUI()
+    // Writes the boost slots into the TextMeshPro texts on the canvas
+    private void UpdatePanel()
     {
-        SetupStyles();
+        if (panel == null)
+            return;
 
-        float slotWidth = 110f;
-        float slotHeight = 50f;
-        float gap = 8f;
-        float totalWidth = maxBoosts * slotWidth + (maxBoosts - 1) * gap;
+        // Update only runs while the player is active, so the panel should be showing
+        if (!panel.gameObject.activeSelf)
+            panel.gameObject.SetActive(true);
 
-        float startX = 20f;
-        if (!showOnLeft)
-            startX = Screen.width - totalWidth - 20f;
-
-        float y = Screen.height - slotHeight - 20f;
-
-        GUI.Label(new Rect(startX, y - 50f, totalWidth, 22f),
-                  "Boosts - press [" + useKey + "] to use", headerStyle);
+        if (panel.headerText != null)
+            panel.headerText.text = "Boosts - press [" + useKey + "] to use";
 
         // Show what is running right now
         string activeText = "";
@@ -144,12 +144,22 @@ public class BoostInventory : MonoBehaviour
         {
             activeText += activeBoosts[i].name + " " + activeBoosts[i].timeLeft.ToString("0.0") + "s  ";
         }
-        if (activeText != "")
-            GUI.Label(new Rect(startX, y - 28f, totalWidth + 100f, 22f), "Active: " + activeText, headerStyle);
 
-        for (int i = 0; i < maxBoosts; i++)
+        if (panel.activeText != null)
         {
-            Rect slotRect = new Rect(startX + i * (slotWidth + gap), y, slotWidth, slotHeight);
+            if (activeText != "")
+                panel.activeText.text = "Active: " + activeText;
+            else
+                panel.activeText.text = "";
+        }
+
+        if (panel.slotTexts == null)
+            return;
+
+        for (int i = 0; i < panel.slotTexts.Length; i++)
+        {
+            if (panel.slotTexts[i] == null)
+                continue;
 
             string text = "Empty";
             if (i < boosts.Count)
@@ -159,24 +169,7 @@ public class BoostInventory : MonoBehaviour
             if (i == 0)
                 text = "[" + useKey + "] " + text;
 
-            GUI.Box(slotRect, "");
-            GUI.Label(slotRect, text, slotStyle);
+            panel.slotTexts[i].text = text;
         }
-    }
-
-    private void SetupStyles()
-    {
-        if (slotStyle != null)
-            return;
-
-        slotStyle = new GUIStyle(GUI.skin.label);
-        slotStyle.fontSize = 14;
-        slotStyle.alignment = TextAnchor.MiddleCenter;
-        slotStyle.wordWrap = true;
-        slotStyle.normal.textColor = Color.white;
-
-        headerStyle = new GUIStyle(GUI.skin.label);
-        headerStyle.fontSize = 14;
-        headerStyle.normal.textColor = Color.yellow;
     }
 }
