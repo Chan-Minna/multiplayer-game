@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 // Runs a best of N match between two players.
 // A round ends when a player is knocked out. After each round (unless the match
@@ -18,6 +19,15 @@ public class RoundManager : MonoBehaviour
     public int baseHealth = 3;       // hearts at the start of a round (plus Max Health upgrades)
     public float roundEndDelay = 2f; // seconds to show the round result
 
+    [Header("UI (TextMeshPro, on the GameUI canvas)")]
+    public TMP_Text roundText;        // "Round 1"
+    public TMP_Text scoreText;        // "P1: 0  -  P2: 0"
+    public TMP_Text firstToText;      // "First to 3"
+    public GameObject messagePanel;   // shown only while there is a message
+    public TMP_Text messageText;
+    public BoostPanelUI player1BoostPanel;
+    public BoostPanelUI player2BoostPanel;
+
     private enum State { Fighting, RoundOver, Upgrading, MatchOver }
     private State state;
 
@@ -34,9 +44,6 @@ public class RoundManager : MonoBehaviour
     private int p1StartDamage, p1StartSpeed, p1StartMaxHealth;
     private int p2StartDamage, p2StartSpeed, p2StartMaxHealth;
     private float p1StartBulletSpeed, p2StartBulletSpeed;
-
-    private GUIStyle scoreStyle;
-    private GUIStyle messageStyle;
 
     private void Start()
     {
@@ -55,8 +62,8 @@ public class RoundManager : MonoBehaviour
         upgradeMenu.baseHealth = baseHealth;
 
         // Temporary boosts: Q for player 1, U for player 2 (added automatically)
-        BoostInventory p1Boosts = AddBoostInventory(player1, Key.Q, true);
-        BoostInventory p2Boosts = AddBoostInventory(player2, Key.U, false);
+        BoostInventory p1Boosts = AddBoostInventory(player1, Key.Q, player1BoostPanel);
+        BoostInventory p2Boosts = AddBoostInventory(player2, Key.U, player2BoostPanel);
 
         if (boostSpawner == null)
             boostSpawner = gameObject.AddComponent<BoostSpawner>();
@@ -100,6 +107,8 @@ public class RoundManager : MonoBehaviour
             if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
                 RestartMatch();
         }
+
+        UpdateUI();
     }
 
     private void StartRound()
@@ -119,14 +128,14 @@ public class RoundManager : MonoBehaviour
         boostSpawner.StartSpawning();
     }
 
-    private BoostInventory AddBoostInventory(P1StatsManager player, Key key, bool onLeft)
+    private BoostInventory AddBoostInventory(P1StatsManager player, Key key, BoostPanelUI panel)
     {
         BoostInventory inventory = player.GetComponent<BoostInventory>();
         if (inventory == null)
             inventory = player.gameObject.AddComponent<BoostInventory>();
 
         inventory.useKey = key;
-        inventory.showOnLeft = onLeft;
+        inventory.panel = panel;
         return inventory;
     }
 
@@ -206,26 +215,22 @@ public class RoundManager : MonoBehaviour
         StartRound();
     }
 
-    private void OnGUI()
+    // Writes the score and round message into the TextMeshPro texts
+    private void UpdateUI()
     {
-        if (scoreStyle == null)
-        {
-            scoreStyle = new GUIStyle(GUI.skin.label);
-            scoreStyle.fontSize = 24;
-            scoreStyle.alignment = TextAnchor.MiddleCenter;
-            scoreStyle.normal.textColor = Color.white;
+        if (roundText != null)
+            roundText.text = "Round " + roundNumber;
 
-            messageStyle = new GUIStyle(GUI.skin.label);
-            messageStyle.fontSize = 36;
-            messageStyle.alignment = TextAnchor.MiddleCenter;
-            messageStyle.normal.textColor = Color.yellow;
-        }
+        if (scoreText != null)
+            scoreText.text = "P1: " + p1Wins + "  -  P2: " + p2Wins;
 
-        string score = "Round " + roundNumber + "    P1: " + p1Wins + "  -  P2: " + p2Wins
-                       + "    (first to " + roundsToWin + ")";
-        GUI.Label(new Rect(0, 10, Screen.width, 40), score, scoreStyle);
+        if (firstToText != null)
+            firstToText.text = "First to " + roundsToWin;
 
-        if (message != "")
-            GUI.Label(new Rect(0, Screen.height * 0.4f, Screen.width, 120), message, messageStyle);
+        if (messageText != null)
+            messageText.text = message;
+
+        if (messagePanel != null)
+            messagePanel.SetActive(message != "");
     }
 }

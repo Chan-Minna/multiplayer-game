@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 // Two side by side upgrade menus, one for each player.
 // Player 1: W/S (or A/D) to move, Tab to confirm.
@@ -33,6 +34,13 @@ public class UpgradeMenu : MonoBehaviour
 
     public float resultsTime = 2f;   // seconds the new stats stay on screen after both finish
 
+    [Header("UI (TextMeshPro, on the GameUI canvas)")]
+    public GameObject menuCanvas;          // the whole upgrade menu, hidden while fighting
+    public UpgradePanelUI player1Panel;
+    public UpgradePanelUI player2Panel;
+    public Color optionColor = Color.white;
+    public Color selectedColor = Color.yellow;
+
     // RoundManager checks this to know when both players are done
     public bool IsFinished;
 
@@ -56,10 +64,14 @@ public class UpgradeMenu : MonoBehaviour
     private PlayerMenu p1 = new PlayerMenu();
     private PlayerMenu p2 = new PlayerMenu();
 
-    private GUIStyle titleStyle;
-    private GUIStyle optionStyle;
-    private GUIStyle infoStyle;
-    private GUIStyle statStyle;
+    private bool warnedAboutRows;
+
+    private void Start()
+    {
+        // The menu stays hidden until the first round is over
+        if (menuCanvas != null)
+            menuCanvas.SetActive(false);
+    }
 
     public void Open()
     {
@@ -77,6 +89,13 @@ public class UpgradeMenu : MonoBehaviour
         isOpen = true;
         IsFinished = false;
         resultsTimer = resultsTime;
+
+        if (menuCanvas != null)
+            menuCanvas.SetActive(true);
+
+        // Fill in the panels right away so the placeholder text never shows
+        UpdatePanel(player1Panel, p1);
+        UpdatePanel(player2Panel, p2);
     }
 
     private void StartMenu(PlayerMenu menu)
@@ -183,8 +202,15 @@ public class UpgradeMenu : MonoBehaviour
             {
                 isOpen = false;
                 IsFinished = true;
+
+                if (menuCanvas != null)
+                    menuCanvas.SetActive(false);
+                return;
             }
         }
+
+        UpdatePanel(player1Panel, p1);
+        UpdatePanel(player2Panel, p2);
     }
 
     private void HandleInput(PlayerMenu menu, bool up, bool down, bool confirm)
@@ -263,85 +289,77 @@ public class UpgradeMenu : MonoBehaviour
         return text;
     }
 
-    private void OnGUI()
+    // Writes one player's menu into the TextMeshPro texts on their panel
+    private void UpdatePanel(UpgradePanelUI panel, PlayerMenu menu)
     {
-        if (!isOpen)
+        if (panel == null)
             return;
-
-        SetupStyles();
-
-        float panelWidth = Screen.width * 0.42f;
-        float panelHeight = Screen.height * 0.84f;
-        float top = Screen.height * 0.08f;
-
-        DrawPanel(Screen.width * 0.05f, top, panelWidth, panelHeight,
-                  "PLAYER 1", "W/S to move, Tab to confirm", p1);
-
-        DrawPanel(Screen.width * 0.53f, top, panelWidth, panelHeight,
-                  "PLAYER 2", "Arrows to move, Enter to confirm", p2);
-    }
-
-    private void DrawPanel(float x, float y, float width, float height, string title,
-                           string controls, PlayerMenu menu)
-    {
-        GUI.Box(new Rect(x, y, width, height), "");
-
-        GUI.Label(new Rect(x, y + 10, width, 40), title, titleStyle);
-        GUI.Label(new Rect(x, y + 50, width, 25), controls, infoStyle);
 
         // Current stats are always visible
-        GUI.Label(new Rect(x, y + 85, width, 25), menu.finished ? "Your new stats" : "Your current stats", infoStyle);
-        GUI.Label(new Rect(x, y + 110, width, 100), StatsText(menu), statStyle);
+        if (panel.statsHeaderText != null)
+            panel.statsHeaderText.text = menu.finished ? "Your new stats" : "Your current stats";
+
+        if (panel.statsText != null)
+            panel.statsText.text = StatsText(menu);
 
         // What they picked so far
-        if (menu.chosen != "")
-            GUI.Label(new Rect(x, y + 215, width, 100), "Picked:\n" + menu.chosen, infoStyle);
+        if (panel.pickedText != null)
+            panel.pickedText.text = menu.chosen == "" ? "Nothing yet" : menu.chosen;
 
-        float optionsTop = y + 330;
+        // When this player is done, hide the options and show the wait message
+        if (panel.optionsList != null)
+            panel.optionsList.SetActive(!menu.finished);
 
-        if (menu.finished)
+        if (panel.pickCountText != null)
         {
-            string waitText = (p1.finished && p2.finished) ? "Next round starting..." : "Waiting for other player...";
-            GUI.Label(new Rect(x, optionsTop, width, 40), waitText, optionStyle);
-            return;
+            panel.pickCountText.gameObject.SetActive(!menu.finished);
+            panel.pickCountText.text = "Pick " + (menu.picksDone + 1) + " of " + picksPerPlayer;
         }
 
-        GUI.Label(new Rect(x, optionsTop - 30, width, 25),
-                  "Pick " + (menu.picksDone + 1) + " of " + picksPerPlayer, infoStyle);
-
-        for (int i = 0; i < menu.options.Count; i++)
+        if (panel.waitText != null)
         {
+            panel.waitText.gameObject.SetActive(menu.finished);
+            panel.waitText.text = (p1.finished && p2.finished) ? "Next round starting..." : "Waiting for other player...";
+        }
+
+        if (menu.finished || panel.optionTexts == null)
+            return;
+
+        if (menu.options.Count > panel.optionTexts.Length && !warnedAboutRows)
+        {
+            warnedAboutRows = true;
+            Debug.LogWarning("UpgradeMenu: there are more options than option rows. Add more rows to the Options grid.");
+        }
+
+        // Fill one row per option and hide the rows that are not needed
+        for (int i = 0; i < panel.optionTexts.Length; i++)
+        {
+            TMP_Text row = panel.optionTexts[i];
+            if (row == null)
+                continue;
+
+            // The row's background (the text's parent) is what gets shown or hidden
+            GameObject rowObject = row.transform.parent.gameObject;
+
+            if (i >= menu.options.Count)
+            {
+                rowObject.SetActive(false);
+                continue;
+            }
+
+            rowObject.SetActive(true);
+
             string line = GetOptionText(menu.options[i]);
             if (i == menu.selection)
-                line = "> " + line + " <";
-
-            GUI.Label(new Rect(x, optionsTop + i * 38, width, 36), line, optionStyle);
+            {
+                row.text = "> " + line + " <";
+                row.color = selectedColor;
+            }
+            else
+            {
+                row.text = line;
+                row.color = optionColor;
+            }
         }
-    }
-
-    private void SetupStyles()
-    {
-        if (titleStyle != null)
-            return;
-
-        titleStyle = new GUIStyle(GUI.skin.label);
-        titleStyle.fontSize = 28;
-        titleStyle.alignment = TextAnchor.MiddleCenter;
-        titleStyle.normal.textColor = Color.white;
-
-        optionStyle = new GUIStyle(GUI.skin.label);
-        optionStyle.fontSize = 20;
-        optionStyle.alignment = TextAnchor.MiddleCenter;
-        optionStyle.normal.textColor = Color.yellow;
-
-        infoStyle = new GUIStyle(GUI.skin.label);
-        infoStyle.fontSize = 16;
-        infoStyle.alignment = TextAnchor.UpperCenter;
-        infoStyle.normal.textColor = Color.white;
-
-        statStyle = new GUIStyle(GUI.skin.label);
-        statStyle.fontSize = 18;
-        statStyle.alignment = TextAnchor.UpperCenter;
-        statStyle.normal.textColor = Color.cyan;
     }
 }
