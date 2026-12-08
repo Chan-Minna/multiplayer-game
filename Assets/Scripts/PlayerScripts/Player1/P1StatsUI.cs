@@ -48,4 +48,8 @@ public class P1StatsUI : MonoBehaviour
         UpdateMaxHealth();
         UpdateAmmoCount();
     }
+
+
+
+
 }
