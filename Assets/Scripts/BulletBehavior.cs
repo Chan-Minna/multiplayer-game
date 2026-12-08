@@ -4,19 +4,36 @@ public class BulletBehavior : MonoBehaviour
 {
     public GameObject bulletOwner;
 
-    // Bullets are destroyed when they get this far past the edge of the camera view
     public float borderMargin = 1f;
-
-    private Camera mainCamera;
+    private Camera mainCamera; 
+    private Rigidbody2D body;
 
     void Start()
     {
         mainCamera = Camera.main;
+        body = GetComponent<Rigidbody2D>();
+        FaceMoveDirection();
     }
 
-    // Remove bullets that left the screen so they don't pile up forever
+    
+    private void FaceMoveDirection()
+    {
+        if (body == null)
+            return;
+
+        Vector2 direction = body.linearVelocity;
+        if (direction.sqrMagnitude < 0.01f)
+            return;
+
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.Euler(0f, 0f, angle);
+    }
+
+   
     void Update()
     {
+        FaceMoveDirection();
+
         if (mainCamera == null)
             return;
 
@@ -42,7 +59,6 @@ public class BulletBehavior : MonoBehaviour
 
         if(playerHit != null)
         {
-            // Base damage is 1, plus the shooter's damage stat
             int hitDamage = 1;
             if (bulletOwner != null)
             {
