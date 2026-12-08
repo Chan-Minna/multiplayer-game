@@ -8,6 +8,8 @@ public class P1StatsManager : MonoBehaviour
     [Header("Combat Stats")]
     public int damage;
     public int ammoCount;
+    public int currentAmmo;
+    public int maxAmmo;
     public float weaponRange;
     public float knockbackForce;
     public float knockbackTime;
@@ -30,23 +32,11 @@ public class P1StatsManager : MonoBehaviour
             Instance = this;
     }
 
-    //FOR LATER HEALTH SYSTEM
-
-    //public void UpdateMaxHealth(int amount)
-    //{
-    //    maxHealth += amount;
-    //    healthText.text = "HP: " + currentHealth + "/ " + maxHealth;
-    //}
-
-    //public void UpdateHealth(int amount)
-    //{
-    //    currentHealth += amount
-    //    if (currentHealth >= maxHealth)
-    //      {
-    //          currentHealth = maxHealth;
-    //      }
-    //    healthText.text = $"HP: {currentHealth} / {maxHealth}";
-    //}
+    private void Start()
+    {
+        currentAmmo = maxAmmo;
+        currentHealth = maxHealth;
+    }
 
     public void UpdateSpeed(int amount)
     {
