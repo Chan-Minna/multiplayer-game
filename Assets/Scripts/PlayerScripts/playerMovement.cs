@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     private Rigidbody2D rb;
-    private float moveSpeed = 10;
+    private float moveSpeed = 7;
     private P1StatsManager stats;
     private Vector2 velocity; 
 

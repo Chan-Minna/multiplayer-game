@@ -6,7 +6,7 @@ using UnityEngine;
 public class BoostSpawner : MonoBehaviour
 {
     public ItemSO[] boosts;
-    public float spawnInterval = 6f;
+    public float spawnInterval = 10f;
     public int maxOnField = 3;
     public Vector2 areaMin = new Vector2(-6f, -3f);
     public Vector2 areaMax = new Vector2(6f, 3f);

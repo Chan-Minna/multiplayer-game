@@ -27,6 +27,10 @@ public class RoundManager : MonoBehaviour
     public BoostPanelUI player1BoostPanel;
     public BoostPanelUI player2BoostPanel;
 
+    [Header("Audio")]
+    public AudioSource upgradeMusic;
+    public AudioSource battleMusic;
+
     private enum State { Fighting, RoundOver, Upgrading, MatchOver }
     private State state;
 
@@ -110,6 +114,8 @@ public class RoundManager : MonoBehaviour
 
     private void StartRound()
     {
+        upgradeMusic.Stop();
+        battleMusic.Play();
         // Remove any bullets left over from the last round
         BulletBehavior[] oldBullets = FindObjectsByType<BulletBehavior>(FindObjectsSortMode.None);
         for (int i = 0; i < oldBullets.Length; i++)
@@ -166,16 +172,22 @@ public class RoundManager : MonoBehaviour
         if (p1Dead && p2Dead)
         {
             message = "Draw! Round replays";
+            battleMusic.Stop();
+            upgradeMusic.Play();
             roundNumber--; // the replay keeps the same round number
         }
         else if (p2Dead)
         {
             p1Wins++;
+            battleMusic.Stop();
+            upgradeMusic.Play();
             message = "Player 1 wins the round!";
         }
         else
         {
             p2Wins++;
+            battleMusic.Stop();
+            upgradeMusic.Play();
             message = "Player 2 wins the round!";
         }
 
