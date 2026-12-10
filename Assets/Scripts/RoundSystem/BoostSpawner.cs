@@ -2,7 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Spawns random boost pickups on the ground during a round.
-// RoundManager starts and stops it. If no boosts are assigned, three default ones are made.
+// RoundManager starts and stops it. The boosts are the ItemSO files in ItemSOs/Boosts
+// (set on the BoostSpawner on the Rounds object). If none are assigned, three default ones are made.
 public class BoostSpawner : MonoBehaviour
 {
     public ItemSO[] boosts;
@@ -98,15 +99,27 @@ public class BoostSpawner : MonoBehaviour
         pickup.transform.localScale = new Vector3(0.6f, 0.6f, 1f);
 
         SpriteRenderer sr = pickup.AddComponent<SpriteRenderer>();
-        sr.sprite = pickupSprite;
         sr.sortingOrder = 1;
 
-        if (boost.damage > 0 && boost.speed > 0)
-            sr.color = Color.yellow;
-        else if (boost.damage > 0)
-            sr.color = Color.red;
+        if (boost.icon != null)
+        {
+            // Use the sprite set on the boost's Icon field (in ItemSOs/Boosts)
+            sr.sprite = boost.icon;
+            sr.color = Color.white;
+            pickup.transform.localScale = Vector3.one;
+        }
         else
-            sr.color = Color.cyan;
+        {
+            // No sprite yet, so use a colored square
+            sr.sprite = pickupSprite;
+
+            if (boost.damage > 0 && boost.speed > 0)
+                sr.color = Color.yellow;
+            else if (boost.damage > 0)
+                sr.color = Color.red;
+            else
+                sr.color = Color.cyan;
+        }
 
         CircleCollider2D trigger = pickup.AddComponent<CircleCollider2D>();
         trigger.isTrigger = true;

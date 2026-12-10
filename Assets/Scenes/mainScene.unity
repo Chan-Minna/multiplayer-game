@@ -1335,6 +1335,7 @@ GameObject:
   - component: {fileID: 898060323}
   - component: {fileID: 898060322}
   - component: {fileID: 898060321}
+  - component: {fileID: 2200000001}
   m_Layer: 0
   m_Name: Rounds
   m_TagString: Untagged
@@ -1391,7 +1392,7 @@ MonoBehaviour:
   player1Shooting: {fileID: 984316597}
   player2Shooting: {fileID: 1132139766}
   upgradeMenu: {fileID: 898060321}
-  boostSpawner: {fileID: 0}
+  boostSpawner: {fileID: 2200000001}
   roundsToWin: 3
   baseHealth: 3
   roundEndDelay: 2
@@ -13952,6 +13953,26 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2145453521}
   m_CullTransparentMesh: 1
+--- !u!114 &2200000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 898060320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7de6d22957ad6049b069878a371f83b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoostSpawner
+  boosts:
+  - {fileID: 11400000, guid: 3cae575f168b41e797a73759595dc44a, type: 2}
+  - {fileID: 11400000, guid: 6fe1174505b544abaa8da49d9f6e65b8, type: 2}
+  - {fileID: 11400000, guid: dc6874f8fcee41b5b49c9294291874cb, type: 2}
+  spawnInterval: 6
+  maxOnField: 3
+  areaMin: {x: -6, y: -3}
+  areaMax: {x: 6, y: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
