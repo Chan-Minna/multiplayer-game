@@ -55,9 +55,14 @@ public class BulletBehavior : MonoBehaviour
             return;
         }
 
+        if (other.CompareTag("Obstacle"))
+        {
+            Destroy(gameObject);
+        }
+
         P1StatsManager playerHit = other.GetComponent<P1StatsManager>();
 
-        if(playerHit != null)
+        if (playerHit != null)
         {
             int hitDamage = 1;
             if (bulletOwner != null)
