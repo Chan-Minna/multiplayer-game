@@ -27,7 +27,6 @@ public class UpgradeMenu : MonoBehaviour
     public int firstRoundPicks = 2;    // picks in round 1, +1 more each round
 
     // RoundManager fills these in when the game starts
-    [HideInInspector] public int baseHealth = 3;
     [HideInInspector] public BoostInventory player1Boosts;
     [HideInInspector] public BoostInventory player2Boosts;
     [HideInInspector] public ItemSO[] itemChoices;
@@ -278,10 +277,10 @@ public class UpgradeMenu : MonoBehaviour
 
     private string StatsText(PlayerMenu menu)
     {
-        // Base damage is 1 and health starts at baseHealth
+        // Base damage is 1
         string text = "Damage: " + (1 + menu.stats.damage) + "\n"
                     + "Speed: +" + menu.stats.speed + "%\n"
-                    + "Health: " + (baseHealth + menu.stats.maxHealth);
+                    + "Health: " + menu.stats.maxHealth;
 
         if (menu.boosts != null)
             text += "\nItems held: " + menu.boosts.Count + "/" + menu.boosts.maxBoosts;

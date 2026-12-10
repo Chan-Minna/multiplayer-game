@@ -16,7 +16,6 @@ public class RoundManager : MonoBehaviour
 
     [Header("Match Settings")]
     public int roundsToWin = 3;      // 3 rounds to win = best of 5
-    public int baseHealth = 3;       // hearts at the start of a round (plus Max Health upgrades)
     public float roundEndDelay = 2f; // seconds to show the round result
 
     [Header("UI (TextMeshPro, on the GameUI canvas)")]
@@ -58,8 +57,6 @@ public class RoundManager : MonoBehaviour
         p2StartMaxHealth = player2.maxHealth;
         p1StartBulletSpeed = player1Shooting.bulletSpeed;
         p2StartBulletSpeed = player2Shooting.bulletSpeed;
-
-        upgradeMenu.baseHealth = baseHealth;
 
         // Temporary boosts: Q for player 1, U for player 2 (added automatically)
         BoostInventory p1Boosts = AddBoostInventory(player1, Key.Q, player1BoostPanel);
@@ -143,7 +140,8 @@ public class RoundManager : MonoBehaviour
     {
         player.gameObject.SetActive(true);
         player.transform.position = startPos;
-        player.currentHealth = baseHealth + player.maxHealth;
+        // Every round starts at full health (maxHealth goes up with Max Health upgrades)
+        player.currentHealth = player.maxHealth;
 
         // Full clip and no reload at the start of every round
         PlayerShooting shooting = player.GetComponent<PlayerShooting>();
