@@ -16,6 +16,10 @@ public class BoostSpawner : MonoBehaviour
     private List<GameObject> spawned = new List<GameObject>();
     private Sprite pickupSprite;
 
+    private Sprite damageBoostSprite;
+    private Sprite speedBoostSprite;
+    private Sprite overdriveBoostSprite;
+
     private void Awake()
     {
         if (boosts == null || boosts.Length == 0)
@@ -31,6 +35,10 @@ public class BoostSpawner : MonoBehaviour
         texture.SetPixels(pixels);
         texture.Apply();
         pickupSprite = Sprite.Create(texture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
+
+        damageBoostSprite = Resources.Load<Sprite>("damageBoost");
+        speedBoostSprite = Resources.Load<Sprite>("moveSpeedUpgrade");
+        overdriveBoostSprite = Resources.Load<Sprite>("overdriveBoost");
     }
 
     private void CreateDefaultBoosts()
@@ -102,15 +110,23 @@ public class BoostSpawner : MonoBehaviour
         sr.sortingOrder = 1;
 
         if (boost.damage > 0 && boost.speed > 0)
-            sr.color = Color.yellow;
+        {
+            sr.sprite = overdriveBoostSprite;
+            sr.transform.localScale = new Vector3(0.05f, 0.05f, 1f);
+        }
         else if (boost.damage > 0)
-            sr.color = Color.red;
+        {
+            sr.sprite = damageBoostSprite;
+            sr.transform.localScale = new Vector3(0.05f, 0.05f, 1f);
+        }
         else
-            sr.color = Color.cyan;
-
-        CircleCollider2D trigger = pickup.AddComponent<CircleCollider2D>();
+        {
+            sr.sprite = speedBoostSprite;
+            sr.transform.localScale = new Vector3(0.05f, 0.05f, 1f);
+        }
+            
+        PolygonCollider2D trigger = pickup.AddComponent<PolygonCollider2D>();
         trigger.isTrigger = true;
-        trigger.radius = 0.7f;
 
         BoostPickup script = pickup.AddComponent<BoostPickup>();
         script.boost = boost;

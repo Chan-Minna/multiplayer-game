@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: baf4c6713cb9e5c4080e273cbb0e9e96
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5276749852311611496
+    second: moveSpeedUpgrade_0
+  - first:
+      213: -6483690003596121721
+    second: moveSpeedUpgrade_1
+  - first:
+      213: -2013759343759142434
+    second: moveSpeedUpgrade_2
+  - first:
+      213: -7462035086251509828
+    second: moveSpeedUpgrade_3
+  - first:
+      213: -2546472799429445405
+    second: moveSpeedUpgrade_4
+  - first:
+      213: -1406299850961666882
+    second: moveSpeedUpgrade_5
+  - first:
+      213: -318739685231738571
+    second: moveSpeedUpgrade_6
+  - first:
+      213: -6741550492074714804
+    second: moveSpeedUpgrade_7
+  - first:
+      213: -2610098572649354995
+    second: moveSpeedUpgrade_8
+  - first:
+      213: -643459512362254276
+    second: moveSpeedUpgrade_9
+  - first:
+      213: -2534826765672433359
+    second: moveSpeedUpgrade_10
+  - first:
+      213: 715408110918414472
+    second: moveSpeedUpgrade_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: moveSpeedUpgrade_0
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 1111
+        width: 369
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 868e0a38808ca3940800000000000000
+      internalID: 5276749852311611496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moveSpeedUpgrade_1
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 602
+        width: 1346
+        height: 858
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 789e6e53b4e4506a0800000000000000
+      internalID: -6483690003596121721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moveSpeedUpgrade_2
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 1022
+        width: 562
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed1dc14db80bd04e0800000000000000
+      internalID: -2013759343759142434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moveSpeedUpgrade_3
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 1008
+        width: 268
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb73a76ef96817890800000000000000
+      internalID: -7462035086251509828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moveSpeedUpgrade_4
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 953
+        width: 508
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e830df0b7c19acd0800000000000000
+      internalID: -2546472799429445405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moveSpeedUpgrade_5
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 941
+        width: 202
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebcbeb78cb1db7ce0800000000000000
+      internalID: -1406299850961666882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moveSpeedUpgrade_6
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 890
+        width: 367
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53141fde1fb939bf0800000000000000
+      internalID: -318739685231738571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moveSpeedUpgrade_7
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 896
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c49d684bb833172a0800000000000000
+      internalID: -6741550492074714804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moveSpeedUpgrade_8
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 799
+        width: 505
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d092b745d2117cbd0800000000000000
+      internalID: -2610098572649354995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moveSpeedUpgrade_9
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 722
+        width: 429
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c304d429bf8f117f0800000000000000
+      internalID: -643459512362254276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moveSpeedUpgrade_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 677
+        width: 364
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13931f89c7c72dcd0800000000000000
+      internalID: -2534826765672433359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: moveSpeedUpgrade_11
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 661
+        width: 189
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 880b9b0f2e3ade900800000000000000
+      internalID: 715408110918414472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      moveSpeedUpgrade_0: 5276749852311611496
+      moveSpeedUpgrade_1: -6483690003596121721
+      moveSpeedUpgrade_10: -2534826765672433359
+      moveSpeedUpgrade_11: 715408110918414472
+      moveSpeedUpgrade_2: -2013759343759142434
+      moveSpeedUpgrade_3: -7462035086251509828
+      moveSpeedUpgrade_4: -2546472799429445405
+      moveSpeedUpgrade_5: -1406299850961666882
+      moveSpeedUpgrade_6: -318739685231738571
+      moveSpeedUpgrade_7: -6741550492074714804
+      moveSpeedUpgrade_8: -2610098572649354995
+      moveSpeedUpgrade_9: -643459512362254276
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

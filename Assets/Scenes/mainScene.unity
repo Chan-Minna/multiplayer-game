@@ -1363,7 +1363,6 @@ MonoBehaviour:
   speedPercentPerRound: 10
   healthPerRound: 1
   firstRoundPicks: 2
-  baseHealth: 3
   player1Boosts: {fileID: 0}
   player2Boosts: {fileID: 0}
   itemChoices: []
@@ -1393,7 +1392,6 @@ MonoBehaviour:
   upgradeMenu: {fileID: 898060321}
   boostSpawner: {fileID: 0}
   roundsToWin: 3
-  baseHealth: 3
   roundEndDelay: 2
   roundText: {fileID: 1900000017}
   scoreText: {fileID: 1900000021}
