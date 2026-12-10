@@ -1773,10 +1773,10 @@ MonoBehaviour:
   player1Shooting: {fileID: 984316597}
   player2Shooting: {fileID: 1132139766}
   damageFirstRound: 1
-  damagePerRound: 2
-  speedPercentPerRound: 10
+  damagePerRound: 1
+  speedPercentPerRound: 5
   healthPerRound: 1
-  firstRoundPicks: 2
+  firstRoundPicks: 1
   player1Boosts: {fileID: 0}
   player2Boosts: {fileID: 0}
   itemChoices: []
