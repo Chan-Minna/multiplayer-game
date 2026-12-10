@@ -10,6 +10,8 @@ public class PlayerShooting : MonoBehaviour
     public bool isReloading;
     public float reloadTimer; // seconds left until the reload is done
 
+    public AudioSource bulletSound;
+
     private P1StatsManager statsManager;
 
     private void Awake()
@@ -49,6 +51,8 @@ public class PlayerShooting : MonoBehaviour
 
             statsManager.currentAmmo--;
         }
+        
+        bulletSound.Play();
 
         GameObject bullet = Object.Instantiate(bulletPrefab, transform.position, transform.rotation);
         bullet.GetComponent<Rigidbody2D>().AddForce(shootDirection * bulletSpeed, ForceMode2D.Impulse);

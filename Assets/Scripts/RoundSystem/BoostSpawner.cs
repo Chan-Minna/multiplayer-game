@@ -7,7 +7,7 @@ using UnityEngine;
 public class BoostSpawner : MonoBehaviour
 {
     public ItemSO[] boosts;
-    public float spawnInterval = 6f;
+    public float spawnInterval = 10f;
     public int maxOnField = 3;
     public Vector2 areaMin = new Vector2(-6f, -3f);
     public Vector2 areaMax = new Vector2(6f, 3f);
@@ -16,6 +16,10 @@ public class BoostSpawner : MonoBehaviour
     private float timer;
     private List<GameObject> spawned = new List<GameObject>();
     private Sprite pickupSprite;
+
+    private Sprite damageBoostSprite;
+    private Sprite speedBoostSprite;
+    private Sprite overdriveBoostSprite;
 
     private void Awake()
     {
@@ -32,6 +36,10 @@ public class BoostSpawner : MonoBehaviour
         texture.SetPixels(pixels);
         texture.Apply();
         pickupSprite = Sprite.Create(texture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
+
+        damageBoostSprite = Resources.Load<Sprite>("damageBoost");
+        speedBoostSprite = Resources.Load<Sprite>("moveSpeedUpgrade");
+        overdriveBoostSprite = Resources.Load<Sprite>("overdriveBoost");
     }
 
     private void CreateDefaultBoosts()
@@ -101,29 +109,53 @@ public class BoostSpawner : MonoBehaviour
         SpriteRenderer sr = pickup.AddComponent<SpriteRenderer>();
         sr.sortingOrder = 1;
 
+        Collider2D trigger;
+
         if (boost.icon != null)
         {
             // Use the sprite set on the boost's Icon field (in ItemSOs/Boosts)
             sr.sprite = boost.icon;
             sr.color = Color.white;
             pickup.transform.localScale = Vector3.one;
+
+            CircleCollider2D circle = pickup.AddComponent<CircleCollider2D>();
+            circle.radius = 0.7f;
+            trigger = circle;
         }
         else
         {
-            // No sprite yet, so use a colored square
-            sr.sprite = pickupSprite;
-
+            // No icon set, so use the sprites in the Resources folder
             if (boost.damage > 0 && boost.speed > 0)
-                sr.color = Color.yellow;
+                sr.sprite = overdriveBoostSprite;
             else if (boost.damage > 0)
-                sr.color = Color.red;
+                sr.sprite = damageBoostSprite;
             else
-                sr.color = Color.cyan;
+                sr.sprite = speedBoostSprite;
+
+            if (sr.sprite != null)
+            {
+                pickup.transform.localScale = new Vector3(0.05f, 0.05f, 1f);
+                trigger = pickup.AddComponent<PolygonCollider2D>();
+            }
+            else
+            {
+                // Sprite missing, so fall back to a colored square
+                sr.sprite = pickupSprite;
+
+                if (boost.damage > 0 && boost.speed > 0)
+                    sr.color = Color.yellow;
+                else if (boost.damage > 0)
+                    sr.color = Color.red;
+                else
+                    sr.color = Color.cyan;
+
+                CircleCollider2D circle = pickup.AddComponent<CircleCollider2D>();
+                circle.radius = 0.7f;
+                trigger = circle;
+            }
         }
 
-        CircleCollider2D trigger = pickup.AddComponent<CircleCollider2D>();
         trigger.isTrigger = true;
-        trigger.radius = 0.7f;
 
         BoostPickup script = pickup.AddComponent<BoostPickup>();
         script.boost = boost;
