@@ -55,9 +55,11 @@ public class BulletBehavior : MonoBehaviour
             return;
         }
 
-        if (other.CompareTag("Obstacle"))
+        // other.tag never throws, even if the Obstacle tag is missing from the Tag Manager
+        if (other.tag == "Obstacle")
         {
             Destroy(gameObject);
+            return;
         }
 
         P1StatsManager playerHit = other.GetComponent<P1StatsManager>();

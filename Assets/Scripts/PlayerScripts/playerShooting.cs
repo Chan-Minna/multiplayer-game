@@ -52,7 +52,10 @@ public class PlayerShooting : MonoBehaviour
             statsManager.currentAmmo--;
         }
         
-        bulletSound.Play();
+        if (bulletSound != null)
+        {
+            bulletSound.Play();
+        }
 
         GameObject bullet = Object.Instantiate(bulletPrefab, transform.position, transform.rotation);
         bullet.GetComponent<Rigidbody2D>().AddForce(shootDirection * bulletSpeed, ForceMode2D.Impulse);
