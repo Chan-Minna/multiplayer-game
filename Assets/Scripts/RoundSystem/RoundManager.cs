@@ -145,6 +145,11 @@ public class RoundManager : MonoBehaviour
         player.transform.position = startPos;
         player.currentHealth = baseHealth + player.maxHealth;
 
+        // Full clip and no reload at the start of every round
+        PlayerShooting shooting = player.GetComponent<PlayerShooting>();
+        if (shooting != null)
+            shooting.RefillAmmo();
+
         Rigidbody2D body = player.GetComponent<Rigidbody2D>();
         if (body != null)
             body.linearVelocity = Vector2.zero;

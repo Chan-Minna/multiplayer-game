@@ -26,8 +26,6 @@ public class P1StatsManager : MonoBehaviour
     
     private void Awake()
     {
-        // Both players use this script, so we must not destroy the second one.
-        // Instance is only used by the inventory and stat menu (player 1).
         if (Instance == null)
             Instance = this;
     }
