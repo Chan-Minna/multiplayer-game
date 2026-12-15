@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using TMPro;
 
 // Runs a best of N match between two players.
@@ -31,8 +32,10 @@ public class RoundManager : MonoBehaviour
     public AudioSource upgradeMusic;
     public AudioSource battleMusic;
 
-    private enum State { Fighting, RoundOver, Upgrading, MatchOver }
+    private enum State { StartMenu, Fighting, RoundOver, Upgrading, MatchOver }
     private State state;
+
+    private StartMenu startMenu;   // created automatically in Start
 
     private int p1Wins;
     private int p2Wins;
@@ -74,12 +77,37 @@ public class RoundManager : MonoBehaviour
         upgradeMenu.player2Boosts = p2Boosts;
         upgradeMenu.itemChoices = boostSpawner.boosts;
 
-        StartRound();
+        // The start menu uses the same font as the round text
+        startMenu = gameObject.AddComponent<StartMenu>();
+        if (roundText != null)
+            startMenu.font = roundText.font;
+
+        ShowStartMenu();
+    }
+
+    private void ShowStartMenu()
+    {
+        state = State.StartMenu;
+        message = "";
+        player1.gameObject.SetActive(false);
+        player2.gameObject.SetActive(false);
+        battleMusic.Stop();
+        upgradeMusic.Play();
+        startMenu.Show();
     }
 
     private void Update()
     {
-        if (state == State.Fighting)
+        if (state == State.StartMenu)
+        {
+            if (Keyboard.current != null &&
+                (Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.enterKey.wasPressedThisFrame))
+            {
+                startMenu.Hide();
+                StartRound();
+            }
+        }
+        else if (state == State.Fighting)
         {
             CheckForRoundEnd();
         }
@@ -107,6 +135,10 @@ public class RoundManager : MonoBehaviour
         {
             if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
                 RestartMatch();
+
+            // M reloads the whole scene, which resets everything and opens the start menu for new players
+            if (Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame)
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
         UpdateUI();
@@ -193,12 +225,12 @@ public class RoundManager : MonoBehaviour
 
         if (p1Wins >= roundsToWin)
         {
-            message = "PLAYER 1 WINS THE MATCH!\nPress R to play again";
+            message = "PLAYER 1 WINS THE MATCH!\nPress R to play again\nPress M for the start menu";
             state = State.MatchOver;
         }
         else if (p2Wins >= roundsToWin)
         {
-            message = "PLAYER 2 WINS THE MATCH!\nPress R to play again";
+            message = "PLAYER 2 WINS THE MATCH!\nPress R to play again\nPress M for the start menu";
             state = State.MatchOver;
         }
         else
